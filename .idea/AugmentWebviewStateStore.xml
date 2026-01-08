@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AugmentWebviewStateStore">
+    <option name="stateMap">
+      <map>
+        <entry key="CHAT_STATE" value="{&quot;_fallback&quot;:null,&quot;currentConversationId&quot;:&quot;__NEW_AGENT__&quot;,&quot;pins&quot;:{},&quot;agentExecutionMode&quot;:&quot;manual&quot;,&quot;isPanelCollapsed&quot;:false,&quot;displayedAnnouncements&quot;:[],&quot;conversations&quot;:{&quot;__NEW_AGENT__&quot;:{&quot;id&quot;:&quot;__NEW_AGENT__&quot;,&quot;createdAtIso&quot;:&quot;2026-01-07T20:15:53.684Z&quot;,&quot;lastInteractedAtIso&quot;:&quot;2026-01-07T20:15:53.684Z&quot;,&quot;selectedModelId&quot;:&quot;claude-sonnet-4-5&quot;,&quot;requestIds&quot;:[],&quot;isPinned&quot;:false,&quot;isShareable&quot;:false,&quot;extraData&quot;:{&quot;isAgentConversation&quot;:true},&quot;personaType&quot;:0,&quot;rootTaskUuid&quot;:&quot;e297e1ca-07ed-4e85-952c-f50d1c02ad61&quot;,&quot;toolUseStates&quot;:{},&quot;chatHistory&quot;:[{&quot;request_id&quot;:&quot;1f4c393d-368a-456b-a10b-8b92330722fc&quot;,&quot;uuid&quot;:&quot;a395fb5c-b583-4481-9cb0-95f4d63114e1&quot;,&quot;chatItemType&quot;:&quot;agentic-checkpoint-delimiter&quot;,&quot;status&quot;:&quot;success&quot;,&quot;fromTimestamp&quot;:0,&quot;toTimestamp&quot;:1767816953693}],&quot;feedbackStates&quot;:{},&quot;draftExchange&quot;:{&quot;request_message&quot;:&quot;&quot;,&quot;rich_text_json_repr&quot;:{&quot;type&quot;:&quot;doc&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;paragraph&quot;}]},&quot;status&quot;:&quot;draft&quot;}}}}" />
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,425 @@
+{
+  "info": {
+    "_postman_id": "dnd-exam-final",
+    "name": "DnD Project - Final Exam",
+    "description": "Collezione completa per l'esame Backend. Include Auth, CRUD completo, Gameplay, API Esterne e gestione Errori.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Auth & Users",
+      "item": [
+        {
+          "name": "Signup (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "email", "value": "admin@game.it", "type": "text" },
+                { "key": "password", "value": "password123", "type": "text" },
+                { "key": "firstName", "value": "Super", "type": "text" },
+                { "key": "lastName", "value": "Admin", "type": "text" },
+                { "key": "role", "value": "ADMIN", "type": "text" },
+                { "key": "residencyCountry", "value": "Server", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Signup (PLAYER)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "email", "value": "player@game.it", "type": "text" },
+                { "key": "password", "value": "password123", "type": "text" },
+                { "key": "firstName", "value": "Mario", "type": "text" },
+                { "key": "lastName", "value": "Rossi", "type": "text" },
+                { "key": "role", "value": "PLAYER", "type": "text" },
+                { "key": "gender", "value": "Maschio", "type": "text" },
+                { "key": "residencyCountry", "value": "Italia", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Signup (DM)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "email", "value": "dm@game.it", "type": "text" },
+                { "key": "password", "value": "password123", "type": "text" },
+                { "key": "firstName", "value": "Dungeon", "type": "text" },
+                { "key": "lastName", "value": "Master", "type": "text" },
+                { "key": "role", "value": "DM", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Login (Auto-Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.accessToken) {",
+                  "    pm.collectionVariables.set(\"authToken\", jsonData.accessToken);",
+                  "    console.log(\"Token aggiornato!\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@game.it\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile (Me)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "firstName", "value": "Nome Aggiornato", "type": "text" },
+                { "key": "country", "value": "Nuova Zelanda", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me"]
+            }
+          }
+        },
+        {
+          "name": "Search Users (Query Custom)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/search?role=PLAYER&country=Italia",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "search"],
+              "query": [
+                { "key": "role", "value": "PLAYER" },
+                { "key": "country", "value": "Italia" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Campaigns",
+      "item": [
+        {
+          "name": "Create Campaign (DM Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"La Miniera Perduta\",\n    \"description\": \"Una classica avventura per iniziare.\",\n    \"startDate\": \"2025-05-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns"]
+            }
+          }
+        },
+        {
+          "name": "Get All Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns"]
+            }
+          }
+        },
+        {
+          "name": "Search Campaigns (By Date)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/search?startDate=2025-01-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", "search"],
+              "query": [
+                { "key": "startDate", "value": "2025-01-01" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Campaign (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Titolo Aggiornato\",\n    \"description\": \"Nuova descrizione.\",\n    \"startDate\": \"2026-01-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Campaign",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/campaigns/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "campaigns", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Characters & Gameplay",
+      "item": [
+        {
+          "name": "Create Character",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Gandalf\",\n    \"race\": \"Human\",\n    \"dndClass\": \"Wizard\",\n    \"level\": 5,\n    \"strength\": 10,\n    \"campaignId\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/characters",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters"]
+            }
+          }
+        },
+        {
+          "name": "Get All Characters (Sorted)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/characters?sortBy=level&direction=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters"],
+              "query": [
+                { "key": "sortBy", "value": "level" },
+                { "key": "direction", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Characters (By Class)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/characters/search?dndClass=Wizard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters", "search"],
+              "query": [
+                { "key": "dndClass", "value": "Wizard" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Equip Item (Gameplay)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/characters/1/equip/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters", "1", "equip", "1"]
+            }
+          }
+        },
+        {
+          "name": "Unequip Item (Gameplay)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/characters/1/equip/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters", "1", "equip", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Character",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Gandalf il Bianco\",\n    \"race\": \"Maia\",\n    \"dndClass\": \"Wizard\",\n    \"level\": 20,\n    \"strength\": 12,\n    \"campaignId\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/characters/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "characters", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Items (Weapons & Armors)",
+      "item": [
+        {
+          "name": "Create Weapon",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Spada Laser\",\n    \"weight\": 2.5,\n    \"value\": 500,\n    \"damageDice\": \"1d8\",\n    \"damageType\": \"Radiant\",\n    \"range\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/weapons",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "weapons"]
+            }
+          }
+        },
+        {
+          "name": "Create Armor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Piastre Complete\",\n    \"weight\": 25.0,\n    \"value\": 1500.0,\n    \"armorClass\": 18,\n    \"armorType\": \"Heavy\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/armors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "armors"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Spells (3rd Party API)",
+      "item": [
+        {
+          "name": "Import Spells (Open5e)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/spells/import?className=Wizard&level=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "spells", "import"],
+              "query": [
+                { "key": "className", "value": "Wizard" },
+                { "key": "level", "value": "1" }
+              ]
+            },
+            "description": "Scarica le magie dall'API pubblica Open5e."
+          }
+        },
+        {
+          "name": "Get All Spells",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/spells",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "spells"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
